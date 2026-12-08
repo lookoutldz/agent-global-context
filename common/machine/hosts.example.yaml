@@ -1,0 +1,102 @@
+schema: 2
+
+# 机器清单（复制为 ~/agent-global-context/personal/machine/hosts.yaml 使用，已在 .gitignore 中忽略）
+# 列出 Agent 可以从本机操作的所有机器，包括本机自己。每台运行 Agent 的机器各自维护一份，不从其他机器复制。
+# 一台主机的规则 = defaults + 该主机条目；条目中的 forbidden、confirm_before、trusted_sources 是在 defaults 之上追加。
+# 严禁保存密码、私钥、令牌或敏感连接串。
+#
+# 条目字段（除 id 外均可省略）：
+#   id                   主机标识，Agent 变更前用它说明目标主机
+#   machine_id           会在其上运行 Agent 的机器才需要填写，用于识别本机；每台机器各不相同，须填实际读取的值：
+#                          macOS:   ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformUUID/{print $4}'
+#                          Windows: reg query "HKLM\SOFTWARE\Microsoft\Cryptography" /v MachineGuid
+#                          Linux:   cat /etc/machine-id
+#   ssh_alias            本机 ~/.ssh/config 中的 Host 名称（须在本机定义；本机自己的条目不需要）
+#   tailscale_ssh_alias  ssh_alias 不可达时使用的 Tailscale 别名
+#   platform             linux | macos | windows
+#   package_manager      安装软件使用的包管理器
+#   summary              一句话说明用途与关键硬件
+#   read_only            true 时任何机器变更都须先确认
+#   directories          文件存放位置，如 workspace、data、compose；未声明而任务需要时，Agent 会先询问。
+#                        模型、缓存等工具数据不在这里声明，由 Agent 按 practices/large-files.md 在任务中决定
+#   trusted_sources      除主机已配置的源外，允许使用的包源、镜像或代理
+#   notes                这台机器特有、探测不出来的注意事项，如各磁盘的用途
+#   relay                可作为网络传输中转节点时填写，规则见 practices/relay-hosts.md
+
+defaults:
+  forbidden:                         # 按操作效果判断，用户确认也不解禁
+    - rebooting_machine
+    - powering_off_machine
+    - erasing_or_formatting_disks    # 抹除、格式化、重新分区磁盘或卷，或用 dd 等工具直接写入块设备
+    - deleting_root_or_system_directories  # 递归删除根目录、系统盘根目录或系统目录（/etc、/usr、/System、C:\Windows 等）
+
+  confirm_before:                    # 执行前须取得用户对该主机和操作的明确确认
+    - destructive_operation          # 在项目工作区之外覆盖、截断或不可逆地修改现有文件、配置或资源
+    - deleting_data                  # 删除数据，包括 Docker 卷（docker volume prune / rm）
+    - modifying_network
+    - modifying_ssh                  # 修改 SSH 配置或密钥
+    - modifying_environment_variables  # 持久修改用户或系统环境变量
+    - modifying_shell_profile        # 修改 ~/.zshrc、~/.bashrc、PowerShell Profile 等启动配置
+    - modifying_system_settings      # sysctl、defaults、注册表、时区等
+    - stopping_or_disabling_services # 远程主机上停掉 SSH 服务会断开连接
+    - upgrading_all_packages         # apt upgrade、brew upgrade、scoop update * 等批量升级
+    - modifying_users_or_permissions
+    - modifying_scheduled_tasks      # cron、systemd timer、launchd、任务计划程序
+
+  trusted_sources: []                # 例如 https://pypi.tuna.tsinghua.edu.cn/simple
+
+hosts:
+  - id: macbook
+    machine_id: "<这台 Mac 的 IOPlatformUUID>"
+    platform: macos
+    package_manager: brew
+    summary: "日常开发用的 MacBook"
+    directories:
+      workspace: ~/Workspace         # 代码工作区根目录
+
+  - id: gpu-win
+    machine_id: "<这台 Windows 主机的 MachineGuid>"
+    ssh_alias: gpu-win
+    platform: windows
+    package_manager: scoop
+    summary: "局域网 Windows GPU 主机（Git Bash + Scoop）"
+    directories:
+      workspace: D:\Workspace
+    notes:
+      - "C: 是系统盘，模型、缓存、数据集等大文件放 D:，不再使用的大体积归档放 F:（机械硬盘）。"
+      - "Scoop 安装在 SCOOP 环境变量指向的位置，不要重装到 C 盘默认目录。"
+
+  - id: devserver
+    ssh_alias: devserver
+    platform: linux
+    package_manager: apt
+    summary: "家庭网络中的 Ubuntu 开发与 Docker 服务器"
+    directories:
+      data: /data                    # 应用数据
+      services: /opt/services        # 服务项目
+      compose: /opt/compose          # Docker Compose 项目
+
+  - id: gitlab
+    ssh_alias: gitlab
+    platform: linux
+    summary: "内网 GitLab"
+    read_only: true
+
+  - id: vps-us-west
+    ssh_alias: vps-us-west
+    tailscale_ssh_alias: vps-us-west-ts
+    platform: linux
+    summary: "美西 VPS，可作为下载中转节点"
+    relay:
+      enabled: true
+      methods:                       # download_and_copy：在中转节点下载后传回；ssh_tunnel：经 SSH 隧道转发
+        - download_and_copy
+        - ssh_tunnel
+      scratch_dir: /var/tmp/agent-relay  # 须位于磁盘（部分发行版如 Debian 13 的 /tmp 为 tmpfs）
+      good_for:                      # 网络较好的源或地区，仅作测速前的参考
+        - "美国、欧洲的源站与 CDN"
+      traffic:
+        monthly_quota_gb: 1000
+        reset_day: 1
+        counted_directions: both     # both | outbound | inbound：服务商如何计入流量
+        usage_check: "vnstat -m"     # 可选：查询本月已用流量的只读命令

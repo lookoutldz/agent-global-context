@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Personal overrides (only .gitkeep is tracked)
+personal/*
+!personal/.gitkeep
+
+# Machine-local & sensitive files (never commit)
+**/hosts.yaml
+.env
+.env.*
+!.env.example
