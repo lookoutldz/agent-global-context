@@ -6,7 +6,7 @@
 
 - 除非修改过默认 shell，Windows OpenSSH 启动的是 `cmd.exe`。发送第一条命令前，先确认应答的是哪个 shell，例如用 `echo $0`，只有 Git Bash 会输出 bash 路径。以下规则假定为 Git Bash；其他 shell 按其自身语法编写命令。
 - 远程默认 shell 为 Git Bash（MINGW64）时，按 POSIX bash 编写命令，盘符路径使用 `/c/...`、`/d/...`。
-- MSYS 会把以 `/` 开头的参数改写成路径。调用带 `/flag` 参数的 Windows 原生工具时加 `MSYS_NO_PATHCONV=1`，例如 `icacls`、`schtasks`、`taskkill`。
+- MSYS 会把以 `/` 开头或包含 POSIX 路径的参数改写成 Windows 路径。调用带 `/flag` 参数或容器目录映射的原生 Windows 工具（例如 `icacls`、`schtasks`、`taskkill` 或 `docker run -v`）时，在命令前加 `MSYS_NO_PATHCONV=1` 以保留参数和容器目标路径原样；需要以 Windows 路径传入宿主机路径时，先用 `cygpath -w` 手动转换宿主机路径，同时对该命令保留 `MSYS_NO_PATHCONV=1`。
 - 中文区域设置的 Windows 主机上，原生工具通常输出 GBK，读取前用 `iconv -f GBK -t UTF-8 -c` 转码。`wsl.exe` 输出 UTF-16LE。
 - 只能在 Windows 下完成的查询，从 bash 调用 `powershell -NoProfile -Command "..."`，并转义 `$`，避免被 bash 展开。
 
