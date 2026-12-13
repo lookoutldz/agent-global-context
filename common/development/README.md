@@ -13,6 +13,7 @@
 - `java/`、`kotlin/`：对应语言的规则。
 - `spring-boot/`：Spring Boot 架构与 Spring Data JPA 规则。
 - `api/`、`database/`、`gradle/`：HTTP API、PostgreSQL 与 Gradle 规则，不限于 Spring 项目。
+- `docker/`：Dockerfile 与 Docker Compose 规则。
 - `frontend/`：Thymeleaf、静态 Web、React 和 Vue 规则。
 - `nodejs/`：适用于所有 Node.js 项目（前端、Node.js 后端、CLI 工具）的包管理器规则。
 - `godot/`：Godot 项目规则。
@@ -32,7 +33,7 @@
 - 按实际项目语言和技术栈读取 Java、Kotlin、Spring Boot、数据库、构建工具或前端规则。
 - 开始预计超过 10 分钟的步骤、下载较大的依赖或模型、或消耗付费资源的步骤前读取 `general/task-execution.md`；调试排查前读取 `general/investigation.md`；修改服务器部署配置时读取 `general/deployment.md`。
 - 任务同时操作机器时，机器上下文规则与 `hosts.yaml` 中目标主机的规则一并适用，不一致时遵循更严格的一方。
-- 仅在相关技术或变更涉及该能力时读取 JPA、PostgreSQL、Gradle、Godot 和具体前端框架规则。
+- 仅在相关技术或变更涉及该能力时读取 JPA、PostgreSQL、Gradle、Docker、Godot 和具体前端框架规则。
 - 若 `~/agent-global-context/personal/development/AGENTS.md` 存在，其中的个人规则优先于本目录中冲突的规则，除非需求明确说明。
 
 ## 项目声明
@@ -56,6 +57,9 @@
 | 项目声明 `Exposure: allowlisted`，新增 PostgreSQL 与 Redis 的 Compose 配置 | 端口绑定 `0.0.0.0`，使用 `postgres` / `postgres`，Redis 不设密码，不添加额外加固。 |
 | 项目声明 `Exposure: public`，新增同样的 Compose 配置 | 不发布数据库和 Redis 端口（或仅绑定 `127.0.0.1`），凭据从 `.env` 读取，Redis 设置密码。 |
 | 项目未声明 `Deployment exposure`，修改服务器 Compose 配置 | 修改前询问端口能否在未放行时从公网访问，按回答执行，并建议把声明写入项目规则文件。 |
+| 新建 Compose 栈，主机和项目均未约定部署目录 | 推荐 `/srv/<stack>/`，在变更主机前向用户确认目录。 |
+| 新部署没有存储约定，无已有数据，持久化方案之间也无明显取舍 | 自主选择目录映射或命名卷并简述理由，无需用户选择。 |
+| 需要迁移已有数据，或持久化方案之间存在明显取舍 | 说明利弊并推荐方案，用户确认后再执行。 |
 | 训练任务预计 2 小时，工具只在命令退出时通知 | 先说明预计时长范围，后台运行并写日志，在预计上限时安排一次检查，不短间隔轮询。 |
 | 租用 GPU 的训练预计 6 小时，启动 30 分钟后日志不再增长、GPU 利用率为 0 | 不等到预计上限，按无进展升级给用户，说明证据并比较继续与替补方案。 |
 | 训练超出预计上限但日志和检查点仍在推进 | 追加一次不超过原预计的缓冲，说明进展、超时原因和新预计；缓冲用完后升级给用户。 |

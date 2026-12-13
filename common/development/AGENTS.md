@@ -75,6 +75,7 @@ Read the matching file when a task involves any of the following areas:
 | Long-Running Tasks | Before a step expected to take more than 10 minutes (such as builds, test suites, training jobs, batch migrations, deployments, or large transfers), before downloading large dependencies, models, datasets, or container images, and before any step that consumes paid resources | `~/agent-global-context/common/development/general/task-execution.md` |
 | Investigation | Before debugging or root-cause investigation | `~/agent-global-context/common/development/general/investigation.md` |
 | Deployment | Modifying server deployment configuration, such as Docker, Docker Compose, CI deployment, or infrastructure configuration | `~/agent-global-context/common/development/general/deployment.md` |
+| Docker & Compose | Writing or modifying `Dockerfile`, `.dockerignore`, or Docker Compose files | `~/agent-global-context/common/development/docker/docker.md` |
 | Java | Modifying Java projects | `~/agent-global-context/common/development/java/java.md` |
 | Kotlin | Modifying Kotlin projects | `~/agent-global-context/common/development/kotlin/kotlin.md` |
 | Spring Boot Core | Modifying Spring Boot projects | `~/agent-global-context/common/development/spring-boot/architecture.md` |

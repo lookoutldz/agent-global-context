@@ -75,6 +75,7 @@
 | 长耗时任务 | 开始预计超过 10 分钟的步骤（如构建、测试套件、训练、批量迁移、部署或大文件传输）、下载较大的依赖、模型、数据集或容器镜像，以及任何消耗付费资源的步骤前 | `~/agent-global-context/common/development/general/task-execution.md` |
 | 排查 | 调试或根因排查前 | `~/agent-global-context/common/development/general/investigation.md` |
 | 部署 | 修改服务器的部署配置（如 Docker、Docker Compose、CI 部署或基础设施配置）时 | `~/agent-global-context/common/development/general/deployment.md` |
+| Docker 与 Compose | 编写或修改 `Dockerfile`、`.dockerignore` 或 Docker Compose 文件时 | `~/agent-global-context/common/development/docker/docker.md` |
 | Java | 修改 Java 项目时 | `~/agent-global-context/common/development/java/java.md` |
 | Kotlin | 修改 Kotlin 项目时 | `~/agent-global-context/common/development/kotlin/kotlin.md` |
 | Spring Boot 核心 | 修改 Spring Boot 项目时 | `~/agent-global-context/common/development/spring-boot/architecture.md` |
