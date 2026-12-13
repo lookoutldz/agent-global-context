@@ -6,7 +6,7 @@
 
 | 目录 | 定位 | 是否入库 | 入口 |
 |---|---|---|---|
-| [`common/development/`](common/development/README.md) | 通用软件开发规则（编码、测试、Git、排查、长耗时与付费任务、部署、语言与框架） | 是 | `~/agent-global-context/common/development/AGENTS.md` |
+| [`common/development/`](common/development/README.md) | 通用软件开发规则（编码、文档、测试、Git、排查、长耗时与付费任务、部署、语言与框架） | 是 | `~/agent-global-context/common/development/AGENTS.md` |
 | [`common/machine/`](common/machine/README.md) | 通用机器操作安全规范与主机实践（远程 Windows、GPU、大体积文件、中转主机） | 是 | `~/agent-global-context/common/machine/AGENTS.md` |
 | `personal/` | 可选的个人覆盖规则与本机清单（`hosts.yaml`、`.env` 等） | 否（仅追踪 `.gitkeep`） | `~/agent-global-context/personal/{development,machine}/AGENTS.md` |
 

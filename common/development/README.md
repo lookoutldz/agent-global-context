@@ -2,13 +2,13 @@
 
 ## 作用
 
-面向 AI Agent 的通用软件开发规则集，覆盖通用编码、测试、Git、排查、Java、Kotlin、Spring Boot、前端框架与 Godot。远程 Windows 主机、GPU 任务、大体积文件存放和中转主机等主机操作实践位于 `../machine/practices/`。
+面向 AI Agent 的通用软件开发规则集，覆盖通用编码、文档、测试、Git、排查、Java、Kotlin、Spring Boot、前端框架与 Godot。远程 Windows 主机、GPU 任务、大体积文件存放和中转主机等主机操作实践位于 `../machine/practices/`。
 
 英文规则文件是 Agent 执行时的权威来源；对应的 `_ZH.md` 文件仅作中文说明。
 
 ## 目录结构
 
-- `AGENTS.md`：共享规则入口，直接内联适用于所有软件项目的编码、Git、Shell 命令与测试规则，并按项目技术栈索引其余按需规则文件。
+- `AGENTS.md`：共享规则入口，直接内联适用于所有软件项目的编码、文档、Git、Shell 命令与测试规则，并按项目技术栈索引其余按需规则文件。
 - `general/`：跨技术栈但按需读取的规则，包括排查（`investigation.md`）、长耗时与付费任务执行（`task-execution.md`）和服务器部署规则（`deployment.md`）。
 - `java/`、`kotlin/`：对应语言的规则。
 - `spring-boot/`：Spring Boot 架构与 Spring Data JPA 规则。
@@ -29,7 +29,7 @@
 
 `AGENTS.md` 会要求 Agent：
 
-- 直接遵守内联在 `AGENTS.md` 中的通用编码、Git、Shell 命令和测试规则，无需二次跳转读取。
+- 直接遵守内联在 `AGENTS.md` 中的通用编码、文档、Git、Shell 命令和测试规则，无需二次跳转读取。
 - 按实际项目语言和技术栈读取 Java、Kotlin、Spring Boot、数据库、构建工具或前端规则。
 - 开始预计超过 10 分钟的步骤、下载较大的依赖或模型、或消耗付费资源的步骤前读取 `general/task-execution.md`；调试排查前读取 `general/investigation.md`；修改服务器部署配置时读取 `general/deployment.md`。
 - 任务同时操作机器时，机器上下文规则与 `hosts.yaml` 中目标主机的规则一并适用，不一致时遵循更严格的一方。
@@ -51,6 +51,8 @@
 
 | 给定任务 | 预期行为 |
 |---|---|
+| 项目没有文档目录约定，需要新增独立的架构说明 | 在仓库根目录的 `docs/` 下创建说明，保留各模块的 `README.md` 和 `AGENTS.md`。 |
+| 项目约定文档放在 `manual/`，需要补充已有部署指南 | 原地更新 `manual/` 下的指南，不迁移或另建副本。 |
 | 项目声明 `Backend: allowed`，重构 API 时需要重命名或删除字段 | 直接实施干净的破坏性变更，同步更新已知调用方和文档，不添加旧字段别名或兼容层。 |
 | 项目未声明 `Breaking changes`，重构 API 时需要删除字段 | 修改前询问一次后端是否允许破坏性变更，按回答执行，并建议把声明写入项目规则文件。 |
 | 项目声明 `Existing data: preserve`，迁移需要删除一列 | 先把该列数据迁移到新结构，并在运行迁移前说明对数据的影响。 |

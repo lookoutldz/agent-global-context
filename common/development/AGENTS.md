@@ -36,7 +36,13 @@ Apply these rules when working on any software project.
 - Prefer clear, small units of code with explicit error handling at system boundaries.
 - Handle loading, empty, and error states for asynchronous user-visible data and actions.
 - Validate untrusted input and avoid exposing sensitive data in code, logs, or errors.
+
+### Documentation
+
 - Add or update documentation when public behavior, configuration, or contracts change.
+- Before creating a document, look for existing coverage and update it where possible to avoid duplication.
+- Keep project documentation under `docs/` at the repository root unless the project already follows a different documentation layout. Create directories only as needed. Do not move existing documents unless asked.
+- Keep `README.md` and `AGENTS.md` in the directories they apply to. Preserve paths required by tools, frameworks, or platforms. Markdown files that serve as project source files are exempt from the documentation layout rule.
 
 ### Git
 
