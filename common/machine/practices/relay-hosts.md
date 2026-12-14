@@ -1,6 +1,6 @@
 # Relay Hosts
 
-Practices for carrying network transfers for another machine through a relay host, a host whose `hosts.yaml` entry sets `relay.enabled: true`. Follow them together with `~/agent-global-context/common/machine/AGENTS.md` and the relay's rules in `hosts.yaml`. When to consider a relay is described under Network Transfers in `~/agent-global-context/common/development/general/task-execution.md`.
+Practices for carrying network transfers for another machine through a relay host, a host whose `hosts.yaml` entry sets `relay.enabled: true`. Follow them together with `~/agent-global-context/common/machine/AGENTS.md` and the relay's rules in `hosts.yaml`. When to consider a relay is described under Network Transfers in `~/agent-global-context/common/general/task-execution.md`.
 
 - Speed tests and traffic usage checks on a relay are read-only checks and need no confirmation. They must write no files.
 - Measure both legs, from the relay to the source and from the relay to the target, because the slower leg limits the transfer. Measure the relay-to-target leg over the alias the transfer will use, such as `tailscale_ssh_alias`.

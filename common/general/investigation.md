@@ -8,4 +8,4 @@ These rules cover debugging and root-cause analysis. Their duration cannot be pr
 - Escalate to the user when 3 hypotheses in a row are ruled out without narrowing the cause, or when the same failure occurs 3 times. State what was tried and the evidence, compare continuing with a fallback, and recommend one.
 - While waiting for an answer, continue only safe, reversible work, such as read-only investigation or preparing the fallback, and do not try further hypotheses.
 - When the user cannot be asked, such as in a scheduled or unattended run, stop at that point instead of trying further hypotheses. Finish other safe work, and report what was tried, the evidence, and the recommended next step.
-- When an attempt is itself a long or paid step, also follow `~/agent-global-context/common/development/general/task-execution.md`.
+- When an attempt is itself a long or paid step, also follow `~/agent-global-context/common/general/task-execution.md`.

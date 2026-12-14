@@ -1,6 +1,6 @@
 # Task Execution
 
-These rules cover steps where the agent may go a long time without visible progress, such as builds, test suites, training, batch migrations, deployments, and large transfers, and steps that spend money. For debugging and root-cause analysis, follow `~/agent-global-context/common/development/general/investigation.md`. Explicit user instructions override the thresholds below.
+These rules cover steps where the agent may go a long time without visible progress, such as builds, test suites, training, batch migrations, deployments, and large transfers, and steps that spend money. For debugging and root-cause analysis, follow `~/agent-global-context/common/general/investigation.md`. Explicit user instructions override the thresholds below.
 
 - A long step is a step expected to take more than 10 minutes.
 - A paid step is a step that consumes paid resources, such as rented GPUs, cloud instances, or metered APIs.

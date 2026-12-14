@@ -1,6 +1,6 @@
 # 中转主机
 
-经由中转主机（`hosts.yaml` 中设置了 `relay.enabled: true` 的主机）为其他机器中转网络传输时的实践，与 `~/agent-global-context/common/machine/AGENTS.md` 及 `hosts.yaml` 中该中转主机的规则一并遵循。何时考虑使用中转主机，见 `~/agent-global-context/common/development/general/task-execution.md` 中的网络传输规则。
+经由中转主机（`hosts.yaml` 中设置了 `relay.enabled: true` 的主机）为其他机器中转网络传输时的实践，与 `~/agent-global-context/common/machine/AGENTS.md` 及 `hosts.yaml` 中该中转主机的规则一并遵循。何时考虑使用中转主机，见 `~/agent-global-context/common/general/task-execution.md` 中的网络传输规则。
 
 - 在中转主机上测速和查询流量用量属于只读检查，无需确认，且不得写入任何文件。
 - 两段都要测：中转主机到源、中转主机到目标，较慢的一段决定传输速度。中转主机到目标这一段，按本次传输实际使用的别名（如 `tailscale_ssh_alias`）测速。

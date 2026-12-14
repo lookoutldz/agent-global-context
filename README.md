@@ -1,16 +1,64 @@
 # agent-global-context
 
-面向各类 AI Agent 与 AI IDE 的通用全局上下文仓库（工具无关，以 Markdown / YAML 为主）。它将通用软件开发规则、机器操作规则与可选的个人覆盖层清晰分离，通过单一入口 `~/agent-global-context/AGENTS.md` 按需引用，避免在不同工具配置中重复维护规则。
+面向 AI Agent 和 AI IDE 的全局规则仓库。工具只需引用[根入口](AGENTS.md)，由 Agent 根据每一步的交付目标和实际操作选择规则。英文文件是执行依据，[中文入口](AGENTS_ZH.md) 说明同一套规则。
 
-## 分层结构
+## 目录结构
 
-| 目录 | 定位 | 是否入库 | 入口 |
-|---|---|---|---|
-| [`common/development/`](common/development/README.md) | 通用软件开发规则（编码、文档、测试、Git、排查、长耗时与付费任务、部署、语言与框架） | 是 | `~/agent-global-context/common/development/AGENTS.md` |
-| [`common/machine/`](common/machine/README.md) | 通用机器操作安全规范与主机实践（远程 Windows、GPU、大体积文件、中转主机） | 是 | `~/agent-global-context/common/machine/AGENTS.md` |
-| `personal/` | 可选的个人覆盖规则与本机清单（`hosts.yaml`、`.env` 等） | 否（仅追踪 `.gitkeep`） | `~/agent-global-context/personal/{development,machine}/AGENTS.md` |
+从根目录的 `AGENTS.md` 进入，先读通用规则，再按任务选择领域。每个领域都以 `AGENTS.md` 为入口。下图只展开通用层，省略中文对照文件和各领域的细则。
 
-同一领域内，`personal/` 中的规则优先于 `common/` 中冲突的规则；开发规则与机器规则同时适用时，遵循更严格的一方。
+```text
+agent-global-context/
+├── AGENTS.md                 # 全局入口、任务分流与规则优先级
+├── common/                   # 共享规则
+│   ├── general/
+│   │   ├── AGENTS.md         # 所有任务必读，按操作选择下列规则
+│   │   ├── shell.md          # 执行本机或远程命令
+│   │   ├── git.md            # Git 变更与提交
+│   │   ├── investigation.md  # 调试与根因排查
+│   │   └── task-execution.md # 长耗时任务、大文件传输与付费资源
+│   ├── development/          # 软件开发
+│   ├── machine/              # 机器操作
+│   ├── research/             # 信息调研
+│   ├── writing/              # 写作与知识整理
+│   └── data/                 # 数据分析
+└── personal/                 # 可选的个人规则，与 common/ 同名目录对应
+    ├── general/              # 跨任务偏好，如回复语言
+    ├── development/          # 个人开发约定
+    ├── machine/              # 个人机器规则与本机 hosts.yaml
+    ├── research/             # 调研偏好（按需创建）
+    ├── writing/              # 写作偏好（按需创建）
+    └── data/                 # 数据分析偏好（按需创建）
+```
+
+## 规则分流
+
+| 入口 | 适用范围 |
+|---|---|
+| [通用](common/general/AGENTS_ZH.md) | 所有任务。按操作追加 Shell、Git、故障排查、长耗时任务、大文件传输和付费资源规则 |
+| [调研](common/research/AGENTS_ZH.md) | 检索和核实外部信息，比较来源、时效与证据 |
+| [写作](common/writing/AGENTS_ZH.md) | 撰写、编辑、翻译、摘要和知识整理 |
+| [数据分析](common/data/AGENTS_ZH.md) | 清洗、关联、统计、可视化和结果复核 |
+| [软件开发](common/development/README.md) | 软件设计、代码审查、实现、测试、调试和技术栈规则 |
+| [机器操作](common/machine/README.md) | 主机检查与变更、远程操作、GPU、大文件和中转主机 |
+
+共享规则位于 `common/`。每个入口都可以有同名的 `personal/<领域>/AGENTS.md` 个人覆盖文件。同一领域内个人规则优先，当前请求可以明确调整。开发和机器要求冲突时取更严格的一方，机器 `forbidden` 禁令始终有效。
+
+### 分流示例
+
+以下示例都包含通用规则。任务范围发生变化时，在下一步开始前追加相应规则。
+
+| 任务 | 追加规则 |
+|---|---|
+| 在软件仓库里问一个日常问题 | 无 |
+| 把给定文章翻译成英文 | 写作。中文回复偏好不改变译文语言 |
+| 核实文章中的数据来源后再改写 | 调研、写作 |
+| 用 Shell 临时运行脚本汇总项目内的 CSV | 数据分析、Shell |
+| 把汇总脚本做成可复用的命令行工具并编写使用指南 | 数据分析、开发、写作。运行命令时再读 Shell |
+| 整理笔记后通过命令行提交到 Git | 写作、Shell、Git |
+| 在远程主机上排查磁盘占用异常 | 机器、Shell、故障排查 |
+| 修改服务配置并通过命令行部署到主机，预计部署耗时 20 分钟 | 开发、机器、Shell、长耗时任务 |
+
+更多操作场景见[通用规则验收示例](common/general/README.md)。
 
 ## 快速开始
 
@@ -33,8 +81,8 @@
    若 `~/agent-global-context` 已存在非软链目录，脚本默认拒绝覆盖；确认后可传入 `--backup`（PowerShell 为 `-Backup`）先自动备份再链接。若已是软链但指向别处，可传入 `--force`（PowerShell 为 `-Force`）替换。
 
 2. （可选）接入个人上下文：
-   - **直接本地使用**：按需在 `~/agent-global-context/personal/development/` 或 `personal/machine/` 下放置个人规则文件（不会污染本仓库 Git 状态）。
-   - **独立个人仓库挂载**：若使用独立的个人上下文仓库（如 `agent-personal-context`），在该仓库运行其 `./install.sh`，将其 `development/` 与 `machine/` 目录软链到 `~/agent-global-context/personal/` 下即可跨机同步。
+   - **直接本地使用**：在 `~/agent-global-context/personal/general/AGENTS.md` 中设置通用偏好，其他领域按需添加。外层仓库忽略个人文件。
+   - **独立个人仓库挂载**：若使用独立的个人上下文仓库（如 `agent-personal-context`），在该仓库运行其 `./install.sh` 或 `install.ps1`，挂载 `general/`、`development/`、`machine/` 及已存在的可选领域目录。旧版用户升级后重新运行个人仓库的安装脚本以补齐链接。
 
 3. 使用机器上下文时，复制 `common/machine/hosts.example.yaml` 为 `~/agent-global-context/personal/machine/hosts.yaml`，列出本机与需要操作的远程主机。每台运行 Agent 的机器各自维护一份，不跨机复制。详见 [机器上下文说明](common/machine/README.md)。
 
@@ -46,15 +94,15 @@
    Read and follow `~/agent-global-context/AGENTS.md`.
    ```
 
-   若某些纯代码环境不需要机器上下文，也可只引用 `~/agent-global-context/common/development/AGENTS.md`（以及可选的 `~/agent-global-context/personal/development/AGENTS.md`）。
+   已有工具若直接引用开发或机器入口，仍能读取通用规则。要启用完整分流，请统一引用根入口。
 
-5. 在各项目的规则文件（如 `AGENTS.md` 或 `CLAUDE.md`）中添加 `Project Declarations` 一节，声明部署暴露程度与破坏性变更策略，模板见 [`project-declarations_ZH.md`](common/development/templates/project-declarations_ZH.md)。
+5. 仅软件开发项目需要在项目规则文件（如 `AGENTS.md` 或 `CLAUDE.md`）中添加 `Project Declarations` 一节，声明部署暴露程度与破坏性变更策略，模板见 [`project-declarations_ZH.md`](common/development/templates/project-declarations_ZH.md)。
 
 ## 关联仓库
 
 本仓库专注于**声明式上下文规则**，可与以下同级仓库独立配合使用：
 
-- `agent-personal-context`：个人偏好与自研库规则，通过目录软链挂载到 `~/agent-global-context/personal/`。
+- `agent-personal-context`：通用偏好与各领域个人规则，通过目录软链挂载到 `~/agent-global-context/personal/`。
 - `agent-skills`：自定义可执行 Agent Skills，独立分发到各客户端的 skills 目录。
 
 ## 常见 Agent 与 AI IDE 引用入口

@@ -1,27 +1,24 @@
 # Agent Global Context
 
-This file is the root entry point for shared agent rules under `~/agent-global-context/`. English rule files are authoritative; `_ZH.md` files are explanatory translations.
+English rules are authoritative. `_ZH.md` files are explanatory translations.
 
-## Context Layers
+## Routing
 
-- `common/`: reusable general rules for software development and machine operations.
-- `personal/`: optional user-specific overrides and local machine configuration (gitignored in this repository).
+Always read `~/agent-global-context/common/general/AGENTS.md` and, if present, `~/agent-global-context/personal/general/AGENTS.md`. For ordinary conversation and explanations, these usually suffice.
 
-## Rule Precedence
+Before each step, apply every matching row and its optional `~/agent-global-context/personal/<domain>/AGENTS.md` counterpart. Reuse rules already read. Choose by the requested outcome and actual side effects. The working directory, file extension or mention of a technology alone never selects a domain.
 
-- Within the same domain, rules under `~/agent-global-context/personal/` take precedence over conflicting rules under `~/agent-global-context/common/`, unless the current request explicitly states otherwise. Machine `forbidden` rules are an exception and cannot be removed or overridden even when requested.
-- When a task both changes software and operates a machine, follow development rules and machine rules together. Where they differ, follow the stricter one.
+| When the step involves | Read |
+| --- | --- |
+| Finding, verifying or comparing external evidence | `~/agent-global-context/common/research/AGENTS.md` |
+| Drafting, editing, translating, summarizing or organizing content for a reader | `~/agent-global-context/common/writing/AGENTS.md` |
+| Cleaning, joining, analyzing or visualizing datasets | `~/agent-global-context/common/data/AGENTS.md` |
+| Designing, reviewing, changing, building, testing or debugging software, including its configuration, technical contracts and implementation guides | `~/agent-global-context/common/development/AGENTS.md` |
+| Inspecting or operating a local or remote host, proposing a machine change, using a GPU, handling large files or using a relay | `~/agent-global-context/common/machine/AGENTS.md` |
 
-## Development Context
+A temporary calculation script alone does not select development. Reading or editing project files alone does not select machine. Load machine rules before any action that may change the host, including writes outside both the project working tree and the session temporary directory. Apply the operation rules in the general entry regardless of domain.
 
-Read when working on any software project:
+## Precedence
 
-- `~/agent-global-context/common/development/AGENTS.md`
-- If it exists, also read `~/agent-global-context/personal/development/AGENTS.md`.
-
-## Machine Context
-
-Read when a task may inspect, configure, or operate local or remote machines:
-
-- `~/agent-global-context/common/machine/AGENTS.md`
-- If it exists, also read `~/agent-global-context/personal/machine/AGENTS.md`.
+- Within each domain, including general, personal rules override conflicting common rules unless the current request explicitly says otherwise.
+- Combine applicable domains. For conflicting development and machine requirements, follow the stricter one. Machine `forbidden` rules always apply and can never be removed or overridden, even at the user's request.

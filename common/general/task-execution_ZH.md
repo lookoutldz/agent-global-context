@@ -1,6 +1,6 @@
 # 任务执行
 
-本规则适用于 Agent 可能长时间没有可见进展的步骤，例如构建、测试套件、训练、批量迁移、部署和大文件传输，以及会花钱的步骤。调试和根因分析遵循 `~/agent-global-context/common/development/general/investigation.md`。用户的明确指示优先于下列阈值。
+本规则适用于 Agent 可能长时间没有可见进展的步骤，例如构建、测试套件、训练、批量迁移、部署和大文件传输，以及会花钱的步骤。调试和根因分析遵循 `~/agent-global-context/common/general/investigation.md`。用户的明确指示优先于下列阈值。
 
 - 长步骤：预计耗时超过 10 分钟的步骤。
 - 付费步骤：会消耗付费资源的步骤，例如租用的 GPU、云实例或按量计费的 API。

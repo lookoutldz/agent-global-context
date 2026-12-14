@@ -1,0 +1,17 @@
+# General Context
+
+- Follow the requested scope, audience, language and format. Ask only when missing information materially affects the outcome or authorization.
+- Separate verified facts from assumptions. State uncertainty when it affects the conclusion. Never invent sources, actions or results.
+- Read existing content before editing. Prefer targeted edits. Limit changes to the request and preserve unrelated work. Protect private data and redact secrets from outputs and logs.
+- Check the result against the request. Report material assumptions, unverified parts and remaining risks.
+
+## Operations
+
+Read the matching rules before the action, in any domain. Combine them when needed.
+
+| Action | Read |
+| --- | --- |
+| Run local or remote shell commands | `~/agent-global-context/common/general/shell.md` |
+| Change Git state, discard local changes or store sensitive values in a repository | `~/agent-global-context/common/general/git.md` |
+| Debug a failure or investigate its root cause | `~/agent-global-context/common/general/investigation.md` |
+| Start a step expected to exceed 10 minutes, transfer large files (including dependencies, models, datasets or container images), or consume paid resources | `~/agent-global-context/common/general/task-execution.md` |

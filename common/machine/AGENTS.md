@@ -2,6 +2,8 @@
 
 This file is the entry point for machine-specific context. Its companion files are expected at `~/agent-global-context/common/machine/`.
 
+If entering here directly, first read `~/agent-global-context/common/general/AGENTS.md` and, if present, `~/agent-global-context/personal/general/AGENTS.md`. Apply their operation rules as needed.
+
 ## Rule Precedence
 
 When a task also changes software, follow `~/agent-global-context/common/development/AGENTS.md` together with these rules. Where they differ, follow the stricter one.
@@ -21,8 +23,6 @@ Personal overrides in `~/agent-global-context/personal/machine/AGENTS.md`, when 
 
 Read these practices when the task needs them:
 
-- Running local or remote shell commands (non-interactive flags, timeouts, and background redirection): Shell Commands in `~/agent-global-context/common/development/AGENTS.md`.
-- Long-running steps (more than 10 minutes), large transfers, or paid resources: `~/agent-global-context/common/development/general/task-execution.md`.
 - Operating a Windows host over SSH: `~/agent-global-context/common/machine/practices/remote-windows.md`.
 - Running GPU workloads: `~/agent-global-context/common/machine/practices/gpu-jobs.md`.
 - Downloading or storing models, datasets, large package caches, or other large files: `~/agent-global-context/common/machine/practices/large-files.md`.
@@ -35,7 +35,7 @@ A machine change is any action that alters a host outside a project's working tr
 ## Safety
 
 - Never perform an operation listed under `forbidden`, whatever command achieves it, even when the user confirms it.
-- Before a machine change listed under `confirm_before`, get the user's explicit confirmation for that host and action. On a host with `read_only: true`, or one not listed in `hosts.yaml`, confirm every machine change first. These confirmations cover machine changes only; work inside a project's working tree follows the development rules.
+- Before a machine change listed under `confirm_before`, get the user's explicit confirmation for that host and action. On a host with `read_only: true`, or one not listed in `hosts.yaml`, confirm every machine change first. These confirmations cover machine changes only; work inside a project's working tree follows the rules for the task at hand.
 - Before any machine change, name the host by its `id` and state the action.
 - Put files in the directories that the entry declares under `directories`. When the task needs a directory the entry does not declare, ask the user once where it is instead of choosing one. Models, caches, and other tool data follow `~/agent-global-context/common/machine/practices/large-files.md` instead.
 - Install software with the entry's `package_manager`, after checking whether a usable version already exists, including through version managers such as sdkman, fnm, mise, or pyenv.

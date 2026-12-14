@@ -2,6 +2,8 @@
 
 本文件是机器专属上下文的入口。英文版 `AGENTS.md` 是 Agent 执行规则的权威来源，本文件为中文说明。配套文件应位于 `~/agent-global-context/common/machine/`。
 
+若直接从本文件进入，先读取 `~/agent-global-context/common/general/AGENTS.md` 和可选的 `~/agent-global-context/personal/general/AGENTS.md`，按需加载操作规则。
+
 ## 规则优先级
 
 任务同时涉及修改软件时，`~/agent-global-context/common/development/AGENTS.md` 与本规则一并适用。两者不一致时，遵循更严格的一方。
@@ -21,8 +23,6 @@
 
 任务需要时读取以下实践：
 
-- 执行本机或远程 Shell 命令（非交互标志、超时与后台重定向）：`~/agent-global-context/common/development/AGENTS.md` 中的“Shell 命令”一节。
-- 预计超过 10 分钟的长步骤、大文件传输或消耗付费资源：`~/agent-global-context/common/development/general/task-execution.md`。
 - 通过 SSH 操作 Windows 主机：`~/agent-global-context/common/machine/practices/remote-windows.md`。
 - 运行 GPU 任务：`~/agent-global-context/common/machine/practices/gpu-jobs.md`。
 - 下载或存放模型、数据集、大型包缓存等大体积文件：`~/agent-global-context/common/machine/practices/large-files.md`。
@@ -35,7 +35,7 @@
 ## 安全
 
 - 不得执行 `forbidden` 中列出的操作，不论用什么命令实现，用户确认也不例外。
-- 执行 `confirm_before` 中列出的机器变更前，须先取得用户对该主机和操作的明确确认。主机设置了 `read_only: true`，或未登记在 `hosts.yaml` 中时，任何机器变更都须先确认。这些确认只适用于机器变更；项目工作区内的工作遵循开发规则。
+- 执行 `confirm_before` 中列出的机器变更前，须先取得用户对该主机和操作的明确确认。主机设置了 `read_only: true`，或未登记在 `hosts.yaml` 中时，任何机器变更都须先确认。这些确认只适用于机器变更；项目工作区内的工作按实际任务匹配规则。
 - 任何机器变更前，用 `id` 说明目标主机和要执行的操作。
 - 文件放在条目 `directories` 中声明的目录。任务需要条目未声明的目录时，询问用户一次该目录在哪里，不要自行选定。模型、缓存等工具数据改为遵循 `~/agent-global-context/common/machine/practices/large-files.md`。
 - 用条目中的 `package_manager` 安装软件；安装前先检查是否已有可用版本，包括 sdkman、fnm、mise、pyenv 等版本管理器中的版本。
