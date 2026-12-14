@@ -1,20 +1,10 @@
 # 机器上下文
 
-本文件是机器专属上下文的入口。英文版 `AGENTS.md` 是 Agent 执行规则的权威来源，本文件为中文说明。配套文件应位于 `~/agent-global-context/common/machine/`。
-
-若直接从本文件进入，先读取 `~/agent-global-context/common/general/AGENTS.md` 和可选的 `~/agent-global-context/personal/general/AGENTS.md`，按需加载操作规则。
-
-## 规则优先级
-
-任务同时涉及修改软件时，`~/agent-global-context/common/development/AGENTS.md` 与本规则一并适用。两者不一致时，遵循更严格的一方。
-
-若 `~/agent-global-context/personal/machine/AGENTS.md` 存在，其中的个人规则优先于本目录中冲突的规则，除非当前需求明确说明；但 `forbidden` 规则不能被移除或覆盖。
-
 ## 主机
 
 `~/agent-global-context/personal/machine/hosts.yaml` 列出 Agent 可以操作的机器，包括 Agent 自己运行的这台。一台主机的规则是文件中的 `defaults` 加上该主机自己的条目。条目中的 `forbidden`、`confirm_before` 和 `trusted_sources` 是在 `defaults` 之上追加，不会移除其中任何一项。未登记在 `hosts.yaml` 中的主机遵循 `defaults`。
 
-- 提出或执行机器变更前，先读取 `hosts.yaml`。文件不存在时，只允许只读检查，并向用户索要该文件。
+- 操作主机时遵循目标主机的规则。提出或执行机器变更前，先读取 `hosts.yaml`。文件不存在时，只允许只读检查，并向用户索要该文件。
 - 会话所在的机器，是 `machine_id` 与实际机器 ID 一致的那个条目。机器 ID 的读取方式：macOS 用 `ioreg -rd1 -c IOPlatformExpertDevice` 中的 `IOPlatformUUID`，Windows 用 `HKLM\SOFTWARE\Microsoft\Cryptography` 下的 `MachineGuid`，Linux 用 `/etc/machine-id`。不要用主机名识别机器，主机名可能自行变化。
 - 没有条目匹配，或会话运行在容器（`/.dockerenv` 或 `/run/.containerenv`）或 WSL（`WSL_DISTRO_NAME`）中时，说明会话实际运行在哪台机器上，并按 `hosts.yaml` 未登记的主机处理。容器或 WSL 不等同于其所在的宿主机，即使其机器 ID 与宿主机条目一致。
 - 会话运行在 SSH 会话（`SSH_CONNECTION`）中时，与机器 ID 匹配的条目照常适用。需说明会话运行在哪台主机上，因为它不是用户面前的那台机器。
@@ -25,8 +15,8 @@
 
 - 通过 SSH 操作 Windows 主机：`~/agent-global-context/common/machine/practices/remote-windows.md`。
 - 运行 GPU 任务：`~/agent-global-context/common/machine/practices/gpu-jobs.md`。
-- 下载或存放模型、数据集、大型包缓存等大体积文件：`~/agent-global-context/common/machine/practices/large-files.md`。
-- 考虑或使用中转主机进行网络传输：`~/agent-global-context/common/machine/practices/relay-hosts.md`。
+- 下载、解压或存放模型、数据集、大型包缓存等大文件时，读取 `~/agent-global-context/common/machine/practices/large-files.md`。
+- 为慢速传输选择线路，或考虑使用中转主机时，读取 `~/agent-global-context/common/machine/practices/relay-hosts.md`。
 
 ## 机器变更
 

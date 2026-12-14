@@ -1,20 +1,10 @@
 # Machine Context
 
-This file is the entry point for machine-specific context. Its companion files are expected at `~/agent-global-context/common/machine/`.
-
-If entering here directly, first read `~/agent-global-context/common/general/AGENTS.md` and, if present, `~/agent-global-context/personal/general/AGENTS.md`. Apply their operation rules as needed.
-
-## Rule Precedence
-
-When a task also changes software, follow `~/agent-global-context/common/development/AGENTS.md` together with these rules. Where they differ, follow the stricter one.
-
-Personal overrides in `~/agent-global-context/personal/machine/AGENTS.md`, when present, take precedence over conflicting rules in this directory unless the current request explicitly states otherwise, except that `forbidden` rules cannot be removed or overridden.
-
 ## Hosts
 
 `~/agent-global-context/personal/machine/hosts.yaml` lists the machines the agent may operate, including the one it runs on. A host's rules are the file's `defaults` together with that host's own entry. An entry's `forbidden`, `confirm_before`, and `trusted_sources` add to those in `defaults` and never remove any of them. A host not listed in `hosts.yaml` follows `defaults`.
 
-- Read `hosts.yaml` before proposing or performing a machine change. If it is absent, allow only read-only checks and ask the user for it.
+- Apply the target host’s rules when operating it. Read `hosts.yaml` before proposing or performing a machine change. If it is absent, allow only read-only checks and ask the user for it.
 - The machine the session runs on is the entry whose `machine_id` matches the live machine ID: `IOPlatformUUID` from `ioreg -rd1 -c IOPlatformExpertDevice` on macOS, the `MachineGuid` value under `HKLM\SOFTWARE\Microsoft\Cryptography` on Windows, and `/etc/machine-id` on Linux. Do not identify a machine by its hostname, which can change on its own.
 - If no entry matches, or the session runs inside a container (`/.dockerenv` or `/run/.containerenv`) or WSL (`WSL_DISTRO_NAME`), say which machine the session runs on and treat it as a host not listed in `hosts.yaml`. A container or WSL is not the host around it, even when its machine ID matches that host's entry.
 - When the session runs inside an SSH session (`SSH_CONNECTION`), the entry that matches the machine ID still applies. Say which host the session runs on, since it is not the machine the user is sitting at.
@@ -25,8 +15,8 @@ Read these practices when the task needs them:
 
 - Operating a Windows host over SSH: `~/agent-global-context/common/machine/practices/remote-windows.md`.
 - Running GPU workloads: `~/agent-global-context/common/machine/practices/gpu-jobs.md`.
-- Downloading or storing models, datasets, large package caches, or other large files: `~/agent-global-context/common/machine/practices/large-files.md`.
-- Considering or using a relay host for a network transfer: `~/agent-global-context/common/machine/practices/relay-hosts.md`.
+- For downloads, extraction or storage of models, datasets, large package caches or other large files, read `~/agent-global-context/common/machine/practices/large-files.md`.
+- When evaluating routes for a slow transfer or considering a relay, read `~/agent-global-context/common/machine/practices/relay-hosts.md`.
 
 ## Machine Changes
 

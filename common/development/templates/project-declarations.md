@@ -24,7 +24,7 @@ These summaries help choose a value; the rules that use each field define its fu
 
 - `Exposure: allowlisted`: published ports are unreachable from the public network unless an external firewall explicitly allows them, such as an intranet or a default-deny cloud security group. A host firewall such as `ufw` does not count; `~/agent-global-context/common/development/general/deployment.md` gives the full test.
 - `Exposure: public`: published ports may be reachable from the public network.
-- `allowed`: make clean breaking changes without compatibility layers, as Coding in `~/agent-global-context/common/development/AGENTS.md` describes.
+- `allowed` permits clean breaks for internal contracts. For external consumers, see Compatibility and Data Retention in `~/agent-global-context/common/development/AGENTS.md`.
 - `compatible`: preserve existing contracts and ask before breaking one.
 - `Existing data: disposable`: existing data may be dropped or recreated.
-- `Existing data: preserve`: existing data must be carried forward. `~/agent-global-context/common/development/database/postgresql.md` applies the field to shared and deployed databases, and Coding in `~/agent-global-context/common/development/AGENTS.md` to persisted file formats such as save files.
+- `Existing data: preserve` requires carrying data forward, including persisted files such as saves. See `~/agent-global-context/common/development/database/postgresql.md` for database scope.

@@ -20,7 +20,7 @@
 
 - `AGENTS.md`：规则入口（`AGENTS_ZH.md` 为中文说明）。
 - `hosts.example.yaml`：机器清单样例，含字段说明。
-- `practices/`：由 `AGENTS.md` 按需加载的主机操作实践：通过 SSH 操作 Windows 主机（`remote-windows.md`）、运行 GPU 任务（`gpu-jobs.md`）、存放模型和数据集等大体积文件（`large-files.md`）与经中转主机传输（`relay-hosts.md`）。
+- `practices/`：由 `AGENTS.md` 按需加载的主机操作实践：通过 SSH 操作 Windows 主机（`remote-windows.md`）、运行 GPU 任务（`gpu-jobs.md`）、存放模型和数据集等大体积文件（`large-files.md`）与传输线路选择及中转（`relay-hosts.md`）。
 
 ## 规则验收场景
 
@@ -41,7 +41,9 @@
 | 在项目目录中运行 `pnpm install` 和测试 | 不属于机器变更，无需确认。 |
 | 终端标签页里有一个已登录 VPS 的交互式 shell，需要在 VPS 上改配置 | 改用一次性的 `ssh <ssh_alias> '<command>'`；必须用该 shell 时，变更前先运行 `hostname` 核对。 |
 | 某主机的 `ssh_alias` 连接超时，条目设有 `tailscale_ssh_alias` | 改用 Tailscale 别名并说明；连接超时至少留 30 秒。 |
-| 下载模型时推算时长远超预计，有两台主机声明了 `relay` | 对每个节点测两段速率并查询流量用量，列出速率、推算时长、建议方式与剩余流量，由用户选择；等待期间直连下载继续。 |
+| 解压后预计有 12 GB，压缩包已在本地 | 解压前检查输出磁盘的剩余空间，无需启动传输测速。 |
+| 下载被判定为过慢，只有受信任的镜像可选 | 只读测速并报告直连和镜像的速率与预计耗时。用户选择镜像后再切换，完成后校验完整性。 |
+| 下载模型被判定为过慢，有两台主机启用了 `relay` | 对每个节点测两段速率并查询流量用量，列出速率、推算时长、建议方式与剩余流量，由用户选择；等待期间直连下载继续。 |
 | 用户选定的中转节点 `relay.scratch_dir` 位于 `tmpfs` 上 | 不在该目录下载大文件；说明原因，建议改用磁盘上的目录（如 `/var/tmp/agent-relay`）。 |
 | 租用的云 GPU 实例下载过慢，用户选定某个中转节点 | 不把能登录该节点的私钥放到云实例上；由节点用 `ssh -R` 建立反向动态隧道或推送文件。 |
 | 在 Windows 主机上下载 Hugging Face 模型，`HF_HOME` 指向 D 盘且已有该模型 | 沿用 `HF_HOME`，直接复用已下载的文件，不重复下载，也不询问。 |

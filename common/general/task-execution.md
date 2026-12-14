@@ -1,9 +1,6 @@
 # Task Execution
 
-These rules cover steps where the agent may go a long time without visible progress, such as builds, test suites, training, batch migrations, deployments, and large transfers, and steps that spend money. For debugging and root-cause analysis, follow `~/agent-global-context/common/general/investigation.md`. Explicit user instructions override the thresholds below.
-
-- A long step is a step expected to take more than 10 minutes.
-- A paid step is a step that consumes paid resources, such as rented GPUs, cloud instances, or metered APIs.
+Use the general entry’s definition of a long step. The transfer and paid resource rules also apply to short steps that transfer large files or use paid resources such as rented GPUs, cloud instances or metered APIs. Combine all applicable sections.
 
 ## Long Steps
 
@@ -29,16 +26,8 @@ These rules cover steps where the agent may go a long time without visible progr
 
 ## Network Transfers
 
-Network transfers, such as downloading dependencies, models, datasets, or container images, have the least predictable duration. Detect a slow transfer early instead of waiting for the upper estimate.
-
-- Before downloading or extracting more than 10 GB, check the free space on the target disk.
-- Within the first minute of a transfer whose size is known, measure the actual rate and project the total duration from the remaining size.
-- Treat the transfer as slow only when the projection exceeds both twice the estimate and 10 minutes. A short transfer that runs a few minutes long is not worth testing alternatives.
-- Change package sources, mirrors, or proxies only as the package source rule under Safety in `~/agent-global-context/common/machine/AGENTS.md` allows.
-- When a transfer is slow, measure the alternatives that the machine context declares: mirrors in the host's `trusted_sources`, and relay hosts in `hosts.yaml`, following `~/agent-global-context/common/machine/practices/relay-hosts.md`. Use short tests that write nothing, such as a ranged request to `/dev/null`.
-- Present the results to the user and let the user choose the route. For each option, give the measured rate and the projected duration, plus the relay details that those practices require.
-- While waiting for the choice, let the current transfer continue. When the user cannot be asked, keep the direct route and report the measurements.
-- After a transfer through another source or relay, verify integrity with a published checksum, the expected size, or the package manager's own verification.
+- Estimate the duration before transferring. For a known size, measure the rate within the first minute and project the total duration from elapsed time and the remaining size.
+- Treat a transfer as slow only when the projection exceeds both twice the original estimate and 10 minutes. Keep the transfer running and follow the root entry to the machine rules for route selection.
 
 ## Paid Resources
 
@@ -51,18 +40,12 @@ Network transfers, such as downloading dependencies, models, datasets, or contai
 
 ## Escalation
 
-Escalate to the user when any of the following is true:
+In addition to the general escalation conditions, escalate when any of the following occurs.
 
 - A long step has used its buffer, or the remaining work will not fit in it.
 - A step shows no new evidence of progress for as long as its upper estimate, or for 30 minutes on a paid step if that is shorter.
-- The same failure occurs 3 times.
 - The next spend would exceed the approved cost.
 
-When escalating:
+When comparing options, give the remaining time, cost and confidence for each, what the fallback gives up and how much finished work it keeps. Explain your recommendation.
 
-- State what is done, where the work is blocked, and the evidence.
-- Compare continuing the current plan with the fallback: remaining time, cost, and confidence for each, plus what the fallback gives up and how much finished work it keeps.
-- Recommend one option and explain why.
-- While waiting for an answer, continue only safe, reversible work, such as read-only checks or preparing the fallback. Wait for approval before destructive or hard-to-reverse actions.
-- Do not switch to a fallback that reduces the requested scope without approval.
-- When the user cannot be asked, such as in a scheduled or unattended run, stop the escalated step at a resumable point, and release paid resources unless they would be hard to get back and the approved cost covers idling until the user is expected to answer. Finish other safe work, and report what was held and what was kept.
+When the user cannot be asked, such as in a scheduled or unattended run, stop the escalated step at a resumable point, and release paid resources unless they would be hard to get back and the approved cost covers idling until the user is expected to answer. Finish other safe work, and report what was held and what was kept.

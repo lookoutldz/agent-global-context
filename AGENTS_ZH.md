@@ -14,7 +14,7 @@
 | 面向读者撰写、编辑、翻译、摘要或整理内容 | `~/agent-global-context/common/writing/AGENTS.md` |
 | 清洗、关联、分析数据集或制作可视化 | `~/agent-global-context/common/data/AGENTS.md` |
 | 设计、审查、修改、构建、测试或调试软件，包括软件配置、技术契约和实现指南 | `~/agent-global-context/common/development/AGENTS.md` |
-| 检查或操作本机或远程主机、提出机器变更、使用 GPU、处理大文件或使用中转主机 | `~/agent-global-context/common/machine/AGENTS.md` |
+| 检查或操作本机或远程主机、提出机器变更、使用 GPU、处理大文件、为慢速传输选择线路或使用中转主机 | `~/agent-global-context/common/machine/AGENTS.md` |
 
 临时编写计算脚本本身不触发开发规则。仅读写项目文件不触发机器规则。可能改变主机状态时，先加载机器规则，包括写入项目工作区和会话临时目录之外的位置。任何领域都按通用入口的要求加载操作规则。
 

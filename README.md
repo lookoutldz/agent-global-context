@@ -1,10 +1,10 @@
 # agent-global-context
 
-面向 AI Agent 和 AI IDE 的全局规则仓库。工具只需引用[根入口](AGENTS.md)，由 Agent 根据每一步的交付目标和实际操作选择规则。英文文件是执行依据，[中文入口](AGENTS_ZH.md) 说明同一套规则。
+面向 AI Agent 和 AI IDE 的全局规则仓库。[根目录的 AGENTS.md](AGENTS.md) 是工具的唯一入口。Agent 根据每一步的交付目标和实际操作选择规则。英文文件是执行依据，[中文入口](AGENTS_ZH.md) 说明同一套规则。
 
 ## 目录结构
 
-从根目录的 `AGENTS.md` 进入，先读通用规则，再按任务选择领域。每个领域都以 `AGENTS.md` 为入口。下图只展开通用层，省略中文对照文件和各领域的细则。
+先读通用规则，再按任务加载各领域的 `AGENTS.md`。下图只展开通用层，省略中文对照文件和各领域的细则。
 
 ```text
 agent-global-context/
@@ -50,6 +50,9 @@ agent-global-context/
 | 任务 | 追加规则 |
 |---|---|
 | 在软件仓库里问一个日常问题 | 无 |
+| 仅润色 Gradle 项目 README 中的致谢文字 | 写作 |
+| 只读审查 Kotlin Spring Boot 控制器的 API 契约 | 开发，按审查对象读取 Kotlin、Spring Boot 和 HTTP API 规则 |
+| 审查服务器 Compose 配置，再通过命令行部署到主机 | 审查时加载开发领域的部署和 Compose 细则。部署前追加机器和 Shell 规则 |
 | 把给定文章翻译成英文 | 写作。中文回复偏好不改变译文语言 |
 | 核实文章中的数据来源后再改写 | 调研、写作 |
 | 用 Shell 临时运行脚本汇总项目内的 CSV | 数据分析、Shell |
@@ -93,8 +96,6 @@ agent-global-context/
 
    Read and follow `~/agent-global-context/AGENTS.md`.
    ```
-
-   已有工具若直接引用开发或机器入口，仍能读取通用规则。要启用完整分流，请统一引用根入口。
 
 5. 仅软件开发项目需要在项目规则文件（如 `AGENTS.md` 或 `CLAUDE.md`）中添加 `Project Declarations` 一节，声明部署暴露程度与破坏性变更策略，模板见 [`project-declarations_ZH.md`](common/development/templates/project-declarations_ZH.md)。
 

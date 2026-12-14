@@ -14,4 +14,10 @@ Read the matching rules before the action, in any domain. Combine them when need
 | Run local or remote shell commands | `~/agent-global-context/common/general/shell.md` |
 | Change Git state, discard local changes or store sensitive values in a repository | `~/agent-global-context/common/general/git.md` |
 | Debug a failure or investigate its root cause | `~/agent-global-context/common/general/investigation.md` |
-| Start a step expected to exceed 10 minutes, transfer large files (including dependencies, models, datasets or container images), or consume paid resources | `~/agent-global-context/common/general/task-execution.md` |
+| Start a long step (expected to exceed 10 minutes), transfer large files (such as dependencies, models, datasets or container images) or use paid resources | `~/agent-global-context/common/general/task-execution.md` |
+
+## Escalation During Investigation and Task Execution
+
+Escalate to the user after 3 occurrences of the same failure during investigation or task execution. Each workflow can also trigger escalation independently. Explicit user instructions may adjust these thresholds.
+
+Report progress, the blocker and the evidence. Compare continuing with a fallback and recommend one. While waiting, continue only safe, reversible work. Get approval before destructive or hard-to-reverse actions or any reduction in scope.

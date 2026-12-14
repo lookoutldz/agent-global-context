@@ -14,4 +14,10 @@
 | 执行本机或远程 Shell 命令 | `~/agent-global-context/common/general/shell.md` |
 | 改变 Git 状态、丢弃本地改动或在仓库中存放敏感值 | `~/agent-global-context/common/general/git.md` |
 | 调试故障或排查根因 | `~/agent-global-context/common/general/investigation.md` |
-| 开始预计超过 10 分钟的步骤、传输大文件（包括依赖、模型、数据集或容器镜像）或消耗付费资源 | `~/agent-global-context/common/general/task-execution.md` |
+| 开始长步骤（预计超过 10 分钟）、传输大文件（如依赖、模型、数据集或容器镜像）或使用付费资源 | `~/agent-global-context/common/general/task-execution.md` |
+
+## 排查与任务执行的升级规则
+
+排查和任务执行共用一条升级条件。遇到同一失败 3 次时，向用户说明情况。任一流程的专属条件也可单独触发升级。用户可明确调整阈值。
+
+说明进展、阻塞原因和证据，对比继续原方案与替补方案并给出建议。等待期间只做安全、可逆的工作。破坏性操作、难以回退的操作和缩减需求范围均须先获批准。

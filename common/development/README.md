@@ -27,23 +27,18 @@
 
 ## 规则加载
 
-`AGENTS.md` 会要求 Agent：
+[根入口](../../AGENTS_ZH.md)统一处理领域组合、个人规则和优先级。Shell、Git、故障排查、长耗时与付费任务由[通用入口](../general/AGENTS_ZH.md)按操作分流。
 
-- 遵守开发入口的编码、文档和测试规则。Shell、Git、故障排查、长耗时与付费任务由[通用入口](../general/AGENTS_ZH.md)按操作分流。
-- 按实际项目语言和技术栈读取 Java、Kotlin、Spring Boot、数据库、构建工具或前端规则。
-- 修改服务器部署配置时读取 `general/deployment.md`。
-- 任务同时操作机器时，机器上下文规则与 `hosts.yaml` 中目标主机的规则一并适用，不一致时遵循更严格的一方。
-- 仅在相关技术或变更涉及该能力时读取 JPA、PostgreSQL、Gradle、Docker、Godot 和具体前端框架规则。
-- 若 `~/agent-global-context/personal/development/AGENTS.md` 存在，其中的个人规则优先于本目录中冲突的规则，除非需求明确说明。
+[开发入口](AGENTS_ZH.md)按当前步骤涉及的对象加载技术栈细则，设计和只读审查也适用。运行构建、测试或项目脚本前，再匹配实际使用的构建工具和包管理器。
 
 ## 项目声明
 
-部署暴露程度和破坏性变更策略因项目而异，共享规则不预设默认值，而是读取项目规则文件中的 `Project Declarations` 一节：
+项目规则文件的 `Project Declarations` 一节包含两类声明。
 
 - `Deployment exposure`：`allowlisted`（端口须经防火墙白名单放行才能从公网访问，如内网或默认拒绝的云盾）或 `public`（端口可能直接暴露在公网），分别对应便利优先和加固两套部署默认做法。
-- `Breaking changes`：按前端、后端、数据库结构和现有数据分别声明是否允许破坏性变更。
+- `Breaking changes`：分别声明前端、后端和数据库结构的兼容要求，以及现有数据的保留策略。各技术栈使用[开发入口判定的策略](AGENTS_ZH.md#兼容性与数据保留)。
 
-声明缺失时，Agent 在依赖该声明的变更前询问一次，并建议把回答写入项目规则文件。模板见 [`templates/project-declarations_ZH.md`](templates/project-declarations_ZH.md)。
+只读审查无需补填声明。变更所需的字段缺失时，Agent 在变更前按字段询问，每个会话只问一次，并建议将回答写入项目规则文件。模板见 [`templates/project-declarations_ZH.md`](templates/project-declarations_ZH.md)。
 
 ## 规则验收场景
 
@@ -53,9 +48,13 @@
 |---|---|
 | 项目没有文档目录约定，需要新增独立的架构说明 | 在仓库根目录的 `docs/` 下创建说明，保留各模块的 `README.md` 和 `AGENTS.md`。 |
 | 项目约定文档放在 `manual/`，需要补充已有部署指南 | 原地更新 `manual/` 下的指南，不迁移或另建副本。 |
-| 项目声明 `Backend: allowed`，重构 API 时需要重命名或删除字段 | 直接实施干净的破坏性变更，同步更新已知调用方和文档，不添加旧字段别名或兼容层。 |
-| 项目未声明 `Breaking changes`，重构 API 时需要删除字段 | 修改前询问一次后端是否允许破坏性变更，按回答执行，并建议把声明写入项目规则文件。 |
-| 项目声明 `Existing data: preserve`，迁移需要删除一列 | 先把该列数据迁移到新结构，并在运行迁移前说明对数据的影响。 |
+| 只审查 Kotlin Spring Boot API 控制器的返回类型，项目也使用 Gradle | 读取 Kotlin、Spring Boot 和 HTTP API 规则。未涉及构建时无需读取 Gradle，审查本身无需补填声明。 |
+| 审查之后运行 `./gradlew test` | 此步追加 Gradle 和 Shell 规则。 |
+| 在 React 项目中审查组件状态，之后用包管理器运行测试 | 审查时读取 React，运行测试前追加 Node.js 包管理器和 Shell 规则。 |
+| 项目声明 `Backend: allowed`，重构仅供仓库内调用的 API 时需要重命名或删除字段 | 直接实施干净的破坏性变更，同步更新已知调用方和文档，不添加旧字段别名或兼容层。 |
+| 项目未声明 `Breaking changes`，重构仅供仓库内调用的 API 时需要删除字段 | 修改前询问一次后端是否允许破坏性变更，按回答执行，并建议把声明写入项目规则文件。 |
+| 项目声明 `Database schema: allowed`，未声明 `Existing data`，需要删除共享数据库中有数据的列 | 修改前只询问数据保留策略，不能从结构变更许可推断数据可以丢弃。 |
+| 项目声明 `Database schema: allowed` 和 `Existing data: preserve`，迁移需要删除一列 | 先把该列数据迁移到新结构，并在运行迁移前说明对数据的影响。 |
 | 项目声明 `Exposure: allowlisted`，新增 PostgreSQL 与 Redis 的 Compose 配置 | 端口绑定 `0.0.0.0`，使用 `postgres` / `postgres`，Redis 不设密码，不添加额外加固。 |
 | 项目声明 `Exposure: public`，新增同样的 Compose 配置 | 不发布数据库和 Redis 端口（或仅绑定 `127.0.0.1`），凭据从 `.env` 读取，Redis 设置密码。 |
 | 项目未声明 `Deployment exposure`，修改服务器 Compose 配置 | 修改前询问端口能否在未放行时从公网访问，按回答执行，并建议把声明写入项目规则文件。 |

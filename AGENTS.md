@@ -14,7 +14,7 @@ Before each step, apply every matching row and its optional `~/agent-global-cont
 | Drafting, editing, translating, summarizing or organizing content for a reader | `~/agent-global-context/common/writing/AGENTS.md` |
 | Cleaning, joining, analyzing or visualizing datasets | `~/agent-global-context/common/data/AGENTS.md` |
 | Designing, reviewing, changing, building, testing or debugging software, including its configuration, technical contracts and implementation guides | `~/agent-global-context/common/development/AGENTS.md` |
-| Inspecting or operating a local or remote host, proposing a machine change, using a GPU, handling large files or using a relay | `~/agent-global-context/common/machine/AGENTS.md` |
+| Inspecting or operating a local or remote host, proposing a machine change, using a GPU, handling large files, evaluating routes for a slow transfer or using a relay | `~/agent-global-context/common/machine/AGENTS.md` |
 
 A temporary calculation script alone does not select development. Reading or editing project files alone does not select machine. Load machine rules before any action that may change the host, including writes outside both the project working tree and the session temporary directory. Apply the operation rules in the general entry regardless of domain.
 
