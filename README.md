@@ -101,10 +101,10 @@ agent-global-context/
 
 ## 关联仓库
 
-本仓库专注于**声明式上下文规则**，可与以下同级仓库独立配合使用：
+本仓库专注于**声明式上下文规则**，可独立使用，也可按需与使用者自行维护的私有或本地伴生仓库配合：
 
-- `agent-personal-context`：通用偏好与各领域个人规则，通过目录软链挂载到 `~/agent-global-context/personal/`。
-- `agent-skills`：自定义可执行 Agent Skills，独立分发到各客户端的 skills 目录。
+- `agent-personal-context`（可选，使用者按需自建）：通用偏好与各领域个人规则，通过目录软链挂载到 `~/agent-global-context/personal/`。
+- `agent-skills`（可选，使用者按需自建）：自定义可执行 Agent Skills，独立分发到各客户端的 skills 目录。
 
 ## 常见 Agent 与 AI IDE 引用入口
 
@@ -125,3 +125,7 @@ agent-global-context/
 
 - **中英同步**：英文规则文件是执行时的权威来源；`_ZH.md` 为中文说明。修改规则后运行 `python3 scripts/check_translations.py` 校验结构同步；修改脚本后运行 `python3 -B scripts/tests/test_check_translations.py`。
 - **全仓脱敏**：所有纳入 Git 追踪的规则、模板与脚本均不得包含真实密钥、Token、私钥、内网真实 IP/主机名或私人凭据；示例一律使用占位符，真实敏感配置统一写入被 `.gitignore` 排除的 `.env` 或本机 `hosts.yaml`。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 开源。
