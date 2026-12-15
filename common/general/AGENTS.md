@@ -16,8 +16,15 @@ Read the matching rules before the action, in any domain. Combine them when need
 | Debug a failure or investigate its root cause | `~/agent-global-context/common/general/investigation.md` |
 | Start a long step (expected to exceed 10 minutes), transfer large files (such as dependencies, models, datasets or container images) or use paid resources | `~/agent-global-context/common/general/task-execution.md` |
 
-## Escalation During Investigation and Task Execution
+## Failures, Workarounds and Incidental Fixes
 
-Escalate to the user after 3 occurrences of the same failure during investigation or task execution. Each workflow can also trigger escalation independently. Explicit user instructions may adjust these thresholds.
+A failure does not expand the task or the agent's authority.
 
-Report progress, the blocker and the evidence. Compare continuing with a fallback and recommend one. While waiting, continue only safe, reversible work. Get approval before destructive or hard-to-reverse actions or any reduction in scope.
+- Inspect the first failure before retrying or switching tools. Retry only when safe and justified by new evidence, changed conditions or a likely transient fault. If the outcome is uncertain, check for partial success first.
+- When progress requires user action or permission, pause the affected step and tell the user immediately. Give the evidence, known or suspected cause and smallest action needed to resume. For access errors, check the active identity, target and granted permissions where possible before suggesting a change.
+- Prefer fixing the cause within existing authorization. If a workaround would switch identities, expand access, use the user's signed-in session or take control of a foreground app, explain the need and impact first. Wait for explicit approval unless the user already authorized that use.
+- Leave unrelated issues untouched. For each workaround or incidental fix, include the problem, why intervention was necessary, what changed and where, the impact, verification results and remaining risks in the final report.
+
+Escalate at the latest when the same failure has occurred 3 times, counting attempts across tools. Workflow-specific triggers also apply independently. Explicit user instructions may adjust these thresholds.
+
+Report progress, the blocker and the evidence. Compare continuing with a fallback when one exists and recommend a course of action. While waiting, continue only safe, reversible work independent of the decision. Get approval before destructive or hard-to-reverse actions or any reduction in scope.
